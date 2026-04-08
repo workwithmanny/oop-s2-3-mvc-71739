@@ -1,0 +1,176 @@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+@{
+    ViewData["Title"] = "Dashboard";
+    var isAdmin = User.IsInRole("Admin");
+    var isFaculty = User.IsInRole("Faculty");
+    var isStudent = User.IsInRole("Student");
+}
+
+<div class="container py-4">
+    <h1 class="mb-4">Welcome to VGC College Management System</h1>
+    <p class="lead">Hello, @User.Identity?.Name!</p>
+
+    @if (isAdmin)
+    {
+        <div class="alert alert-primary">
+            <h4><i class="bi bi-shield-lock"></i> Administrator Dashboard</h4>
+            <p>You have full access to manage branches, courses, users, and all academic records.</p>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Branches</h5>
+                        <p class="card-text">Manage college branches across Ireland</p>
+                        <a asp-controller="Branches" asp-action="Index" class="btn btn-primary">Manage Branches</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Courses</h5>
+                        <p class="card-text">Create and manage courses</p>
+                        <a asp-controller="Courses" asp-action="Index" class="btn btn-primary">Manage Courses</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Students</h5>
+                        <p class="card-text">View and manage student profiles</p>
+                        <a asp-controller="Students" asp-action="Index" class="btn btn-primary">Manage Students</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Faculty</h5>
+                        <p class="card-text">Manage faculty members</p>
+                        <a asp-controller="Faculty" asp-action="Index" class="btn btn-primary">Manage Faculty</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Enrolments</h5>
+                        <p class="card-text">Manage student enrolments</p>
+                        <a asp-controller="Enrolments" asp-action="Index" class="btn btn-primary">Manage Enrolments</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Exams</h5>
+                        <p class="card-text">Manage exams and release results</p>
+                        <a asp-controller="Exams" asp-action="Index" class="btn btn-primary">Manage Exams</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Assignments</h5>
+                        <p class="card-text">Manage assignments</p>
+                        <a asp-controller="Assignments" asp-action="Index" class="btn btn-primary">Manage Assignments</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else if (isFaculty)
+    {
+        <div class="alert alert-success">
+            <h4><i class="bi bi-person-workspace"></i> Faculty Dashboard</h4>
+            <p>Access your courses, students, and gradebook.</p>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">My Courses</h5>
+                        <p class="card-text">View courses you are assigned to</p>
+                        <a asp-controller="Faculty" asp-action="MyCourses" class="btn btn-success">View Courses</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">My Students</h5>
+                        <p class="card-text">View students in your courses</p>
+                        <a asp-controller="Faculty" asp-action="MyStudents" class="btn btn-success">View Students</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Gradebook</h5>
+                        <p class="card-text">Enter and view assignment grades</p>
+                        <a asp-controller="Faculty" asp-action="Gradebook" class="btn btn-success">Open Gradebook</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else if (isStudent)
+    {
+        <div class="alert alert-info">
+            <h4><i class="bi bi-mortarboard"></i> Student Dashboard</h4>
+            <p>View your enrolments, attendance, and academic progress.</p>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">My Profile</h5>
+                        <p class="card-text">View and update your profile</p>
+                        <a asp-controller="Students" asp-action="MyProfile" class="btn btn-info">View Profile</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">My Enrolments</h5>
+                        <p class="card-text">View your course enrolments</p>
+                        <a asp-controller="Students" asp-action="MyEnrolments" class="btn btn-info">View Enrolments</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">My Grades</h5>
+                        <p class="card-text">View your assignment and exam results</p>
+                        <a asp-controller="Students" asp-action="MyGrades" class="btn btn-info">View Grades</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning">
+            <h4>Welcome Guest</h4>
+            <p>Please <a asp-area="Identity" asp-page="/Account/Login">login</a> to access your dashboard.</p>
+        </div>
+    }
+</div>

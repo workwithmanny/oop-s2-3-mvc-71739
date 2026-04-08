@@ -1,0 +1,96 @@
+@model IEnumerable<oop_s2_3_mvc_71739.Models.AssignmentResult>
+
+@{
+    ViewData["Title"] = "Assignment Results";
+    var assignment = ViewData["Assignment"] as oop_s2_3_mvc_71739.Models.Assignment;
+    var enrolledStudentIds = ViewData["EnrolledStudentIds"] as List<int> ?? new List<int>();
+}
+
+@if (assignment != null)
+{
+    <h1>Results: @assignment.Title</h1>
+    <h4 class="text-muted">Course: @assignment.Course?.Name | Max Score: @assignment.MaxScore</h4>
+
+    <hr />
+
+    <h5>Add/Update Result</h5>
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <form asp-action="AddResult" method="post">
+                <input type="hidden" name="assignmentId" value="@assignment.Id" />
+                <div class="row">
+                    <div class="col-md-4">
+                        <label class="form-label">Student</label>
+                        <select name="studentProfileId" class="form-control" required>
+                            @foreach (var studentId in enrolledStudentIds)
+                            {
+                                var student = assignment.Course?.Enrolments?.FirstOrDefault(e => e.StudentProfileId == studentId)?.StudentProfile;
+                                if (student != null)
+                                {
+                                    <option value="@studentId">@student.Name (@student.StudentNumber)</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Score (0-@assignment.MaxScore)</label>
+                        <input type="number" name="score" class="form-control" min="0" max="@assignment.MaxScore" required />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Feedback</label>
+                        <input type="text" name="feedback" class="form-control" />
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary">Add</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <h5>Current Results</h5>
+    @if (Model.Any())
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Score</th>
+                    <th>Percentage</th>
+                    <th>Feedback</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var result in Model)
+                {
+                    var percentage = (result.Score * 100.0) / assignment.MaxScore;
+                    <tr>
+                        <td>@(result.StudentProfile?.Name ?? "N/A")</td>
+                        <td>@result.Score / @assignment.MaxScore</td>
+                        <td>@percentage.ToString("F1")%</td>
+                        <td>@(result.Feedback ?? "-")</td>
+                        <td>
+                            <form asp-action="DeleteResult" method="post" style="display:inline">
+                                <input type="hidden" name="id" value="@result.Id" />
+                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-info">No results entered yet.</div>
+    }
+
+    <div>
+        <a asp-action="Details" asp-route-id="@assignment.Id" class="btn btn-secondary">Back to Assignment</a>
+    </div>
+}
+else
+{
+    <div class="alert alert-danger">Assignment not found.</div>
+}

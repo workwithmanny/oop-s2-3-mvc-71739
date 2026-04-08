@@ -1,0 +1,115 @@
+@model oop_s2_3_mvc_71739.Models.StudentProfile
+
+@{
+    ViewData["Title"] = "Student Details";
+}
+
+<h1>Student Details</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Student Number</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.StudentNumber)</dd>
+        <dt class="col-sm-3">Name</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Name)</dd>
+        <dt class="col-sm-3">Email</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Email)</dd>
+        <dt class="col-sm-3">Phone</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Phone)</dd>
+        <dt class="col-sm-3">Address</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Address)</dd>
+    </dl>
+</div>
+
+<h3>Course Enrolments</h3>
+@if (Model.Enrolments != null && Model.Enrolments.Any())
+{
+    <table class="table table-sm">
+        <thead>
+            <tr>
+                <th>Course</th>
+                <th>Branch</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var enrolment in Model.Enrolments)
+            {
+                <tr>
+                    <td>@(enrolment.Course?.Name ?? "N/A")</td>
+                    <td>@(enrolment.Course?.Branch?.Name ?? "N/A")</td>
+                    <td>@enrolment.Status</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No enrolments.</p>
+}
+
+<h3>Assignment Results</h3>
+@if (Model.AssignmentResults != null && Model.AssignmentResults.Any())
+{
+    <table class="table table-sm">
+        <thead>
+            <tr>
+                <th>Assignment</th>
+                <th>Course</th>
+                <th>Score</th>
+                <th>Feedback</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var result in Model.AssignmentResults)
+            {
+                <tr>
+                    <td>@(result.Assignment?.Title ?? "N/A")</td>
+                    <td>@(result.Assignment?.Course?.Name ?? "N/A")</td>
+                    <td>@result.Score / @(result.Assignment?.MaxScore ?? 0)</td>
+                    <td>@(result.Feedback ?? "N/A")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No assignment results.</p>
+}
+
+<h3>Exam Results</h3>
+@if (Model.ExamResults != null && Model.ExamResults.Any())
+{
+    <table class="table table-sm">
+        <thead>
+            <tr>
+                <th>Exam</th>
+                <th>Course</th>
+                <th>Score</th>
+                <th>Grade</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var result in Model.ExamResults)
+            {
+                <tr>
+                    <td>@(result.Exam?.Title ?? "N/A")</td>
+                    <td>@(result.Exam?.Course?.Name ?? "N/A")</td>
+                    <td>@result.Score / @(result.Exam?.MaxScore ?? 0)</td>
+                    <td>@(result.Grade ?? "N/A")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No exam results.</p>
+}
+
+<div>
+    <a asp-action="MyStudents" class="btn btn-secondary">Back to Students</a>
+</div>

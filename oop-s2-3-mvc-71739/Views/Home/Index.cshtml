@@ -1,0 +1,49 @@
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center py-5">
+    <h1 class="display-4 mb-4">Welcome to VGC College Management System</h1>
+    <p class="lead mb-4">A comprehensive web application for managing students, courses, faculty, and academic records across multiple branches.</p>
+
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Get Started</h5>
+                    <p class="card-text">Login with your credentials to access the system.</p>
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                        <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-primary btn-lg">Login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">Administrators</h5>
+                    <p class="card-text">Manage branches, courses, students, faculty, enrolments, and academic records.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title text-success">Faculty</h5>
+                    <p class="card-text">Access your courses, view students, enter grades, and manage gradebooks.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title text-info">Students</h5>
+                    <p class="card-text">View your profile, enrolments, attendance, and grades.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

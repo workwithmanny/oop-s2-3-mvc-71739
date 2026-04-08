@@ -1,0 +1,66 @@
+@model oop_s2_3_mvc_71739.Models.FacultyProfile
+
+@{
+    ViewData["Title"] = "Faculty Details";
+}
+
+<h1>Faculty Details</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Name)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Name)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Email)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Email)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Phone)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Phone)
+        </dd>
+    </dl>
+</div>
+
+<h3>Assigned Courses</h3>
+@if (Model.CourseAssignments != null && Model.CourseAssignments.Any())
+{
+    <table class="table table-sm">
+        <thead>
+            <tr>
+                <th>Course Name</th>
+                <th>Branch</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var assignment in Model.CourseAssignments)
+            {
+                <tr>
+                    <td>@(assignment.Course?.Name ?? "N/A")</td>
+                    <td>@(assignment.Course?.Branch?.Name ?? "N/A")</td>
+                    <td>@(assignment.Course?.StartDate.ToShortDateString() ?? "N/A")</td>
+                    <td>@(assignment.Course?.EndDate.ToShortDateString() ?? "N/A")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No courses assigned.</p>
+}
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-warning">Edit</a>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>

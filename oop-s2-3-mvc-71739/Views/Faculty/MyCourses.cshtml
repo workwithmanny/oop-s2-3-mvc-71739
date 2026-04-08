@@ -1,0 +1,48 @@
+@model oop_s2_3_mvc_71739.Models.FacultyProfile
+
+@{
+    ViewData["Title"] = "My Courses";
+}
+
+<h1>My Courses</h1>
+
+@if (Model.CourseAssignments != null && Model.CourseAssignments.Any())
+{
+    <div class="row">
+        @foreach (var assignment in Model.CourseAssignments)
+        {
+            if (assignment.Course != null)
+            {
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0">@assignment.Course.Name</h5>
+                        </div>
+                        <div class="card-body">
+                            <dl class="row">
+                                <dt class="col-sm-4">Branch</dt>
+                                <dd class="col-sm-8">@(assignment.Course.Branch?.Name ?? "N/A")</dd>
+                                <dt class="col-sm-4">Start Date</dt>
+                                <dd class="col-sm-8">@assignment.Course.StartDate.ToShortDateString()</dd>
+                                <dt class="col-sm-4">End Date</dt>
+                                <dd class="col-sm-8">@assignment.Course.EndDate.ToShortDateString()</dd>
+                                <dt class="col-sm-4">Enrolled Students</dt>
+                                <dd class="col-sm-8">@(assignment.Course.Enrolments?.Count(e => e.Status == "Active") ?? 0)</dd>
+                            </dl>
+                            <div class="mt-3">
+                                <a asp-action="MyStudents" asp-route-courseId="@assignment.Course.Id" class="btn btn-info btn-sm">View Students</a>
+                                <a asp-action="Gradebook" asp-route-courseId="@assignment.Course.Id" class="btn btn-primary btn-sm">Open Gradebook</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+}
+else
+{
+    <div class="alert alert-info">
+        You are not assigned to any courses.
+    </div>
+}

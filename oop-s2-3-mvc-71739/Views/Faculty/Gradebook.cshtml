@@ -1,0 +1,97 @@
+@model IEnumerable<oop_s2_3_mvc_71739.Models.CourseEnrolment>
+
+@{
+    ViewData["Title"] = "Gradebook";
+    var courses = ViewData["Courses"] as List<oop_s2_3_mvc_71739.Models.Course> ?? new List<oop_s2_3_mvc_71739.Models.Course>();
+    var selectedCourse = ViewData["SelectedCourse"] as oop_s2_3_mvc_71739.Models.Course;
+    var assignments = ViewData["Assignments"] as List<oop_s2_3_mvc_71739.Models.Assignment> ?? new List<oop_s2_3_mvc_71739.Models.Assignment>();
+    int? courseId = Context.Request.Query["courseId"].Count > 0 ? int.Parse(Context.Request.Query["courseId"]) : null;
+}
+
+<h1>Gradebook</h1>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <label class="form-label">Select Course</label>
+        <select id="courseSelect" class="form-select" onchange="location = this.value;">
+            <option value="">-- Select Course --</option>
+            @foreach (var course in courses)
+            {
+                if (course != null)
+                {
+                    <option value="@Url.Action("Gradebook", new { courseId = course.Id })" selected="@(courseId == course.Id ? "selected" : null)">
+                        @course.Name
+                    </option>
+                }
+            }
+        </select>
+    </div>
+</div>
+
+@if (selectedCourse != null)
+{
+    <h3>@selectedCourse.Name</h3>
+
+    @if (assignments.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        @foreach (var assignment in assignments)
+                        {
+                            <th>@assignment.Title<br /><small class="text-muted">(Max: @assignment.MaxScore)</small></th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var enrolment in Model)
+                    {
+                        if (enrolment.StudentProfile != null)
+                        {
+                            <tr>
+                                <td>
+                                    <strong>@enrolment.StudentProfile.Name</strong><br />
+                                    <small class="text-muted">@enrolment.StudentProfile.StudentNumber</small>
+                                </td>
+                                @foreach (var assignment in assignments)
+                                {
+                                    var result = enrolment.StudentProfile.AssignmentResults?.FirstOrDefault(ar => ar.AssignmentId == assignment.Id);
+                                    <td>
+                                        <form asp-action="EnterGrade" method="post" class="d-flex align-items-center gap-2">
+                                            <input type="hidden" name="studentProfileId" value="@enrolment.StudentProfile.Id" />
+                                            <input type="hidden" name="assignmentId" value="@assignment.Id" />
+                                            <input type="number" name="score" value="@(result?.Score ?? 0)" min="0" max="@assignment.MaxScore" class="form-control form-control-sm" style="width: 70px;" />
+                                            <input type="text" name="feedback" value="@(result?.Feedback ?? "")" placeholder="Feedback" class="form-control form-control-sm" />
+                                            <button type="submit" class="btn btn-sm btn-primary">Save</button>
+                                        </form>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">No assignments found for this course. Create assignments first.</div>
+    }
+}
+else
+{
+    <div class="alert alert-info">Please select a course to view the gradebook.</div>
+}
+
+@section Scripts {
+    <script>
+        // Auto-submit on course selection
+        document.getElementById('courseSelect').addEventListener('change', function() {
+            if (this.value) {
+                window.location.href = this.value;
+            }
+        });
+    </script>
+}

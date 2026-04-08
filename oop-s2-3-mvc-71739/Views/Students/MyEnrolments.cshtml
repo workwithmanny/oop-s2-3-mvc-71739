@@ -1,0 +1,86 @@
+@model oop_s2_3_mvc_71739.Models.StudentProfile
+
+@{
+    ViewData["Title"] = "My Enrolments";
+}
+
+<h1>My Enrolments</h1>
+
+@if (Model.Enrolments != null && Model.Enrolments.Any())
+{
+    <div class="row">
+        @foreach (var enrolment in Model.Enrolments)
+        {
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">@(enrolment.Course?.Name ?? "N/A")</h5>
+                    </div>
+                    <div class="card-body">
+                        <dl class="row">
+                            <dt class="col-sm-4">Branch</dt>
+                            <dd class="col-sm-8">@(enrolment.Course?.Branch?.Name ?? "N/A")</dd>
+                            <dt class="col-sm-4">Enrol Date</dt>
+                            <dd class="col-sm-8">@enrolment.EnrolDate.ToShortDateString()</dd>
+                            <dt class="col-sm-4">Status</dt>
+                            <dd class="col-sm-8">
+                                <span class="badge bg-@(enrolment.Status == "Active" ? "success" : "secondary")">@enrolment.Status</span>
+                            </dd>
+                        </dl>
+
+                        <h6>Attendance Summary</h6>
+                        @{
+                            var attendance = enrolment.AttendanceRecords?.ToList() ?? new List<oop_s2_3_mvc_71739.Models.AttendanceRecord>();
+                            var totalSessions = attendance.Count;
+                            var presentSessions = attendance.Count(a => a.Present);
+                            var percentage = totalSessions > 0 ? (presentSessions * 100 / totalSessions) : 0;
+                        }
+                        <p>Present: @presentSessions / @totalSessions sessions (@percentage%)</p>
+
+                        @if (attendance.Any())
+                        {
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Week</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var record in attendance.OrderBy(a => a.WeekNumber))
+                                    {
+                                        <tr>
+                                            <td>@record.WeekNumber</td>
+                                            <td>@record.SessionDate.ToShortDateString()</td>
+                                            <td>
+                                                @if (record.Present)
+                                                {
+                                                    <span class="badge bg-success">Present</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-danger">Absent</span>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        }
+                        else
+                        {
+                            <p class="text-muted">No attendance records yet.</p>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="alert alert-info">
+        You are not enrolled in any courses.
+    </div>
+}

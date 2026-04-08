@@ -1,0 +1,50 @@
+@model IEnumerable<oop_s2_3_mvc_71739.Models.CourseEnrolment>
+
+@{
+    ViewData["Title"] = "My Students";
+    int? courseId = Context.Request.Query["courseId"].Count > 0 ? int.Parse(Context.Request.Query["courseId"]) : null;
+}
+
+<h1>My Students</h1>
+
+@if (courseId.HasValue)
+{
+    <p class="text-muted">Filtered by course</p>
+}
+
+@if (Model.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Student Number</th>
+                <th>Email</th>
+                <th>Course</th>
+                <th>Enrol Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@(item.StudentProfile?.Name ?? "N/A")</td>
+                    <td>@(item.StudentProfile?.StudentNumber ?? "N/A")</td>
+                    <td>@(item.StudentProfile?.Email ?? "N/A")</td>
+                    <td>@(item.Course?.Name ?? "N/A")</td>
+                    <td>@item.EnrolDate.ToShortDateString()</td>
+                    <td>
+                        <a asp-action="StudentDetails" asp-route-id="@(item.StudentProfile?.Id)" class="btn btn-sm btn-info">View Details</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info">
+        No students found.
+    </div>
+}

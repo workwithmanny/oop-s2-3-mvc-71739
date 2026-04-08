@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>@ViewData["Title"] - VGC College Management System</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/oop_s2_3_mvc_71739.styles.css" asp-append-version="true"/>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-primary border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">VGC College</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Dashboard">Dashboard</a>
+                            </li>
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        Admin
+                                    </a>
+                                    <ul class="dropdown-menu" aria-labelledby="adminDropdown">
+                                        <li><a class="dropdown-item" asp-controller="Branches" asp-action="Index">Branches</a></li>
+                                        <li><a class="dropdown-item" asp-controller="Courses" asp-action="Index">Courses</a></li>
+                                        <li><a class="dropdown-item" asp-controller="Students" asp-action="Index">Students</a></li>
+                                        <li><a class="dropdown-item" asp-controller="Faculty" asp-action="Index">Faculty</a></li>
+                                        <li><a class="dropdown-item" asp-controller="Enrolments" asp-action="Index">Enrolments</a></li>
+                                        <li><a class="dropdown-item" asp-controller="Assignments" asp-action="Index">Assignments</a></li>
+                                        <li><a class="dropdown-item" asp-controller="Exams" asp-action="Index">Exams</a></li>
+                                    </ul>
+                                </li>
+                            }
+                            @if (User.IsInRole("Faculty"))
+                            {
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="#" id="facultyDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        Faculty
+                                    </a>
+                                    <ul class="dropdown-menu" aria-labelledby="facultyDropdown">
+                                        <li><a class="dropdown-item" asp-controller="Faculty" asp-action="MyCourses">My Courses</a></li>
+                                        <li><a class="dropdown-item" asp-controller="Faculty" asp-action="MyStudents">My Students</a></li>
+                                        <li><a class="dropdown-item" asp-controller="Faculty" asp-action="Gradebook">Gradebook</a></li>
+                                    </ul>
+                                </li>
+                            }
+                            @if (User.IsInRole("Student"))
+                            {
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="#" id="studentDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        Student
+                                    </a>
+                                    <ul class="dropdown-menu" aria-labelledby="studentDropdown">
+                                        <li><a class="dropdown-item" asp-controller="Students" asp-action="MyProfile">My Profile</a></li>
+                                        <li><a class="dropdown-item" asp-controller="Students" asp-action="MyEnrolments">My Enrolments</a></li>
+                                        <li><a class="dropdown-item" asp-controller="Students" asp-action="MyGrades">My Grades</a></li>
+                                    </ul>
+                                </li>
+                            }
+                        }
+                    </ul>
+                    <partial name="_LoginPartial"/>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - VGC College Management System - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

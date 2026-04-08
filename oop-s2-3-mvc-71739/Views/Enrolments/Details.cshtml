@@ -1,0 +1,73 @@
+@model oop_s2_3_mvc_71739.Models.CourseEnrolment
+
+@{
+    ViewData["Title"] = "Enrolment Details";
+}
+
+<h1>Enrolment Details</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Student</dt>
+        <dd class="col-sm-10">
+            @(Model.StudentProfile?.Name ?? "N/A") (@(Model.StudentProfile?.StudentNumber ?? "N/A"))
+        </dd>
+        <dt class="col-sm-2">Course</dt>
+        <dd class="col-sm-10">
+            @(Model.Course?.Name ?? "N/A") - @(Model.Course?.Branch?.Name ?? "N/A")
+        </dd>
+        <dt class="col-sm-2">Enrol Date</dt>
+        <dd class="col-sm-10">@Model.EnrolDate.ToShortDateString()</dd>
+        <dt class="col-sm-2">Status</dt>
+        <dd class="col-sm-10">
+            <span class="badge bg-success">@Model.Status</span>
+        </dd>
+    </dl>
+</div>
+
+<h3>Attendance Records</h3>
+<div class="mb-3">
+    <a asp-action="Attendance" asp-route-id="@Model.Id" class="btn btn-primary">Manage Attendance</a>
+</div>
+
+@if (Model.AttendanceRecords != null && Model.AttendanceRecords.Any())
+{
+    <table class="table table-sm">
+        <thead>
+            <tr>
+                <th>Week</th>
+                <th>Session Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var record in Model.AttendanceRecords)
+            {
+                <tr>
+                    <td>@record.WeekNumber</td>
+                    <td>@record.SessionDate.ToShortDateString()</td>
+                    <td>
+                        @if (record.Present)
+                        {
+                            <span class="badge bg-success">Present</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Absent</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No attendance records.</p>
+}
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>

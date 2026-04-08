@@ -1,0 +1,31 @@
+@model dynamic
+
+@{
+    ViewData["Title"] = "Assign Faculty to Course";
+    var course = ViewData["Course"] as oop_s2_3_mvc_71739.Models.Course;
+}
+
+<h1>Assign Faculty</h1>
+
+@if (course != null)
+{
+    <h3>Course: @course.Name</h3>
+}
+
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="AssignFaculty" method="post">
+            <input type="hidden" name="id" value="@(course?.Id)" />
+            <div class="form-group mb-3">
+                <label for="facultyProfileId" class="control-label">Select Faculty</label>
+                <select name="facultyProfileId" class="form-control" asp-items="ViewBag.FacultyProfileId"></select>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Assign" class="btn btn-primary" />
+                <a asp-action="Details" asp-route-id="@(course?.Id)" class="btn btn-secondary">Back to Course</a>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,100 @@
+@model IEnumerable<oop_s2_3_mvc_71739.Models.ExamResult>
+
+@{
+    ViewData["Title"] = "Exam Results";
+    var exam = ViewData["Exam"] as oop_s2_3_mvc_71739.Models.Exam;
+}
+
+@if (exam != null)
+{
+    <h1>Results: @exam.Title</h1>
+    <h4 class="text-muted">
+        Course: @exam.Course?.Name | Max Score: @exam.MaxScore |
+        Status: @(exam.ResultsReleased ? "Results Released" : "Results Not Released")
+    </h4>
+
+    <hr />
+
+    <h5>Add/Update Result</h5>
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <form asp-action="AddResult" method="post">
+                <input type="hidden" name="examId" value="@exam.Id" />
+                <div class="row">
+                    <div class="col-md-4">
+                        <label class="form-label">Student</label>
+                        <select name="studentProfileId" class="form-control" required>
+                            @if (exam.Course?.Enrolments != null)
+                            {
+                                foreach (var enrolment in exam.Course.Enrolments.Where(e => e.Status == "Active"))
+                                {
+                                    if (enrolment.StudentProfile != null)
+                                    {
+                                        <option value="@enrolment.StudentProfileId">@enrolment.StudentProfile.Name (@enrolment.StudentProfile.StudentNumber)</option>
+                                    }
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Score (0-@exam.MaxScore)</label>
+                        <input type="number" name="score" class="form-control" min="0" max="@exam.MaxScore" required />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Grade (A/B/C/D/F)</label>
+                        <input type="text" name="grade" class="form-control" maxlength="5" />
+                    </div>
+                    <div class="col-md-3 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary">Save</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <h5>Current Results</h5>
+    @if (Model.Any())
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Score</th>
+                    <th>Percentage</th>
+                    <th>Grade</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var result in Model)
+                {
+                    var percentage = (result.Score * 100.0) / exam.MaxScore;
+                    <tr>
+                        <td>@(result.StudentProfile?.Name ?? "N/A")</td>
+                        <td>@result.Score / @exam.MaxScore</td>
+                        <td>@percentage.ToString("F1")%</td>
+                        <td>@(result.Grade ?? "-")</td>
+                        <td>
+                            <form asp-action="DeleteResult" method="post" style="display:inline">
+                                <input type="hidden" name="id" value="@result.Id" />
+                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-info">No results entered yet.</div>
+    }
+
+    <div>
+        <a asp-action="Details" asp-route-id="@exam.Id" class="btn btn-secondary">Back to Exam</a>
+    </div>
+}
+else
+{
+    <div class="alert alert-danger">Exam not found.</div>
+}

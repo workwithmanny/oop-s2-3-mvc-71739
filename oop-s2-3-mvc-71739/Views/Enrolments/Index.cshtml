@@ -1,0 +1,45 @@
+@model IEnumerable<oop_s2_3_mvc_71739.Models.CourseEnrolment>
+
+@{
+    ViewData["Title"] = "Enrolments";
+}
+
+<h1>Enrolments</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Student</th>
+            <th>Course</th>
+            <th>Enrol Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @(item.StudentProfile?.Name ?? "N/A")
+            </td>
+            <td>
+                @(item.Course?.Name ?? "N/A")
+            </td>
+            <td>
+                @item.EnrolDate.ToShortDateString()
+            </td>
+            <td>
+                <span class="badge bg-@(item.Status == "Active" ? "success" : "secondary")">@item.Status</span>
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edit</a>
+                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Details</a>
+                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

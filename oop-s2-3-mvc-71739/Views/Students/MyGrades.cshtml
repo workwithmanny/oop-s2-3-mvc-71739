@@ -1,0 +1,107 @@
+@model oop_s2_3_mvc_71739.Models.StudentProfile
+
+@{
+    ViewData["Title"] = "My Grades";
+}
+
+<h1>My Grades</h1>
+
+<h3>Assignment Results</h3>
+@if (Model.AssignmentResults != null && Model.AssignmentResults.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Assignment</th>
+                <th>Course</th>
+                <th>Score</th>
+                <th>Max Score</th>
+                <th>Percentage</th>
+                <th>Feedback</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var result in Model.AssignmentResults)
+            {
+                var maxScore = result.Assignment?.MaxScore ?? 0;
+                var percentage = maxScore > 0 ? (result.Score * 100.0 / maxScore) : 0;
+                <tr>
+                    <td>@(result.Assignment?.Title ?? "N/A")</td>
+                    <td>@(result.Assignment?.Course?.Name ?? "N/A")</td>
+                    <td>@result.Score</td>
+                    <td>@maxScore</td>
+                    <td>@percentage.ToString("F1")%</td>
+                    <td>@(result.Feedback ?? "N/A")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info">No assignment results available.</div>
+}
+
+<h3>Exam Results</h3>
+@if (Model.ExamResults != null && Model.ExamResults.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Exam</th>
+                <th>Course</th>
+                <th>Date</th>
+                <th>Score</th>
+                <th>Max Score</th>
+                <th>Grade</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var result in Model.ExamResults)
+            {
+                var isReleased = result.Exam?.ResultsReleased ?? false;
+                <tr>
+                    <td>@(result.Exam?.Title ?? "N/A")</td>
+                    <td>@(result.Exam?.Course?.Name ?? "N/A")</td>
+                    <td>@(result.Exam?.Date.ToShortDateString() ?? "N/A")</td>
+                    <td>
+                        @if (isReleased)
+                        {
+                            @result.Score
+                        }
+                        else
+                        {
+                            <span class="text-muted">Not Released</span>
+                        }
+                    </td>
+                    <td>@(result.Exam?.MaxScore ?? 0)</td>
+                    <td>
+                        @if (isReleased)
+                        {
+                            <span class="badge bg-primary">@(result.Grade ?? "N/A")</span>
+                        }
+                        else
+                        {
+                            <span class="text-muted">Not Released</span>
+                        }
+                    </td>
+                    <td>
+                        @if (isReleased)
+                        {
+                            <span class="badge bg-success">Released</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info">No exam results available.</div>
+}

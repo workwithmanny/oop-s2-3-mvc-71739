@@ -1,0 +1,82 @@
+@model IEnumerable<oop_s2_3_mvc_71739.Models.CourseEnrolment>
+
+@{
+    ViewData["Title"] = "Enter Exam Grades";
+    var exam = ViewData["Exam"] as oop_s2_3_mvc_71739.Models.Exam;
+}
+
+@if (exam != null)
+{
+    <h1>Enter Grades: @exam.Title</h1>
+    <h4 class="text-muted">@exam.Course?.Name - Max Score: @exam.MaxScore</h4>
+
+    <hr />
+
+    @if (Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Student Number</th>
+                        <th>Current Score</th>
+                        <th>Enter Score</th>
+                        <th>Grade</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var enrolment in Model)
+                    {
+                        if (enrolment.StudentProfile != null)
+                        {
+                            var result = enrolment.StudentProfile.ExamResults?.FirstOrDefault(er => er.ExamId == exam.Id);
+                            <tr>
+                                <td>@enrolment.StudentProfile.Name</td>
+                                <td>@enrolment.StudentProfile.StudentNumber</td>
+                                <td>
+                                    @if (result != null)
+                                    {
+                                        <span>@result.Score</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">-</span>
+                                    }
+                                </td>
+                                <td colspan="3">
+                                    <form asp-action="EnterExamGrade" method="post" class="row g-2 align-items-center">
+                                        <input type="hidden" name="studentProfileId" value="@enrolment.StudentProfile.Id" />
+                                        <input type="hidden" name="examId" value="@exam.Id" />
+                                        <div class="col-auto">
+                                            <input type="number" name="score" value="@(result?.Score ?? 0)" min="0" max="@exam.MaxScore" class="form-control form-control-sm" style="width: 80px;" required />
+                                        </div>
+                                        <div class="col-auto">
+                                            <input type="text" name="grade" value="@(result?.Grade ?? "")" placeholder="A/B/C" class="form-control form-control-sm" style="width: 80px;" />
+                                        </div>
+                                        <div class="col-auto">
+                                            <button type="submit" class="btn btn-sm btn-primary">Save</button>
+                                        </div>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">No students enrolled in this course.</div>
+    }
+
+    <div>
+        <a asp-action="MyCourses" class="btn btn-secondary">Back to Courses</a>
+    </div>
+}
+else
+{
+    <div class="alert alert-danger">Exam not found.</div>
+}
